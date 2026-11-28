@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Opens sign-up confirmation and password reset links in the app, and
+	     offers saved passwords. Needs IOS_APP_ID on the web app (docs/app-stores.md). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:dovie-omega.vercel.app</string>
+		<string>webcredentials:dovie-omega.vercel.app</string>
+	</array>
+</dict>
+</plist>

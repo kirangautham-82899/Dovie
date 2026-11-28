@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 /** One dated page. `body` is null for a page saved in the older, passphrase-encrypted journal. */
 export type EntryRow = {
@@ -13,11 +14,17 @@ export type EntryRow = {
 export const isOlderPage = (e: EntryRow) => e.body === null;
 
 export async function fetchJournal(): Promise<EntryRow[]> {
-  const { data, error } = await createClient()
-    .from("journal_entries")
-    .select("id,entry_date,mood,word_count,body,gratitude")
-    .is("deleted_at", null)
-    .order("entry_date", { ascending: false });
+  const supabase = createClient();
+  // Page through, so a journal kept for years isn't cut off at 1,000 pages.
+  const { data, error } = await fetchAll((from, to) =>
+    supabase
+      .from("journal_entries")
+      .select("id,entry_date,mood,word_count,body,gratitude")
+      .is("deleted_at", null)
+      .order("entry_date", { ascending: false })
+      .order("id")
+      .range(from, to),
+  );
   if (error) throw new Error(error.message);
   return (data ?? []) as EntryRow[];
 }

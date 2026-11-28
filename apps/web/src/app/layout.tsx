@@ -62,6 +62,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Lets pages reach the screen edges on phones with a notch or home
+  // indicator; without it every env(safe-area-inset-*) padding is 0.
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fcf9f6" },
     { media: "(prefers-color-scheme: dark)", color: "#1c1116" },

@@ -14,9 +14,14 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    display_override: ["standalone", "minimal-ui"],
     orientation: "portrait",
     background_color: "#fcf9f6",
     theme_color: "#f4a9bd",
+    lang: "en-IN",
+    dir: "ltr",
+    // The store apps open this same site, so the browser shouldn't push people to them.
+    prefer_related_applications: false,
     categories: ["productivity", "lifestyle", "finance", "health"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

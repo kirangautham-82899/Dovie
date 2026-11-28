@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-11-28
+
+Full-repo check, and the store apps.
+
+### Fixes
+- The data export and the journal now read every row. Supabase returns at most 1,000 rows per request without
+  an error, so long-time users got a cut-off export and journal (`lib/supabase/fetch-all.ts`).
+- `viewport-fit=cover`, so the existing safe-area padding works: the bottom nav, sheets and top bars clear the
+  iPhone notch and home indicator.
+- The export download is no longer cancelled in Safari (the link was revoked too early), and its file name uses
+  the local date instead of UTC.
+- Dialogs are labelled by their title for screen readers.
+- `npm audit fix`: no known vulnerabilities left.
+
+### Google Play and App Store
+- `apps/android`: Trusted Web Activity config for Bubblewrap. `apps/ios`: Capacitor Xcode project with the Dovie
+  icon and launch screen (`npm run icons:ios`), location and motion permission text, associated domains and
+  universal link handling.
+- `/.well-known/assetlinks.json` and `/.well-known/apple-app-site-association`, filled from
+  `ANDROID_PACKAGE_NAME`, `ANDROID_SHA256_CERT_FINGERPRINTS` and `IOS_APP_ID`.
+- Inside the iOS app Google sign-in is hidden (Google blocks it in web views) and the export uses the share sheet.
+  The install banner is hidden in both apps.
+- Steps: [`docs/app-stores.md`](docs/app-stores.md).
+
 ## 2026-11-26
 
 Work from the release-readiness report of 23 November.

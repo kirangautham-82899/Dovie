@@ -36,7 +36,7 @@ export function ConnectionStatus() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 bg-foreground px-4 py-1.5 text-center text-xs font-medium text-background"
+      className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 bg-foreground px-4 pt-[max(0.375rem,env(safe-area-inset-top))] pb-1.5 text-center text-xs font-medium text-background"
     >
       <WifiOff className="size-3.5 shrink-0" />
       You&apos;re offline. Keep Dovie open and anything you add will save when you&apos;re back online.

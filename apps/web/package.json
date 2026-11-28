@@ -24,7 +24,8 @@
     "test:offline": "npm run test:forecast && npm run test:predict && npm run test:tracker && npm run test:mood-money && npm run test:daily-insight && npm run test:scrub && npm run test:ai && npm run test:bill-email && npm run test:contrast",
     "test:db": "npm run test:rls && npm run test:tasks && npm run test:habits && npm run test:checkin && npm run test:life",
     "test:e2e": "playwright test",
-    "icons": "node --no-warnings scripts/generate-favicons.mjs"
+    "icons": "node --no-warnings scripts/generate-favicons.mjs",
+    "icons:ios": "node --no-warnings scripts/generate-ios-assets.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",

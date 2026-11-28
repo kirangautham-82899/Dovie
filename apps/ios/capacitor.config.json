@@ -1,0 +1,18 @@
+{
+  "appId": "app.dovie.planner",
+  "appName": "Dovie",
+  "webDir": "www",
+  "server": {
+    "url": "https://dovie-omega.vercel.app/today",
+    "cleartext": false,
+    "allowNavigation": ["dovie-omega.vercel.app", "*.supabase.co"],
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "appendUserAgent": "DovieApp-iOS",
+    "contentInset": "never",
+    "backgroundColor": "#FCF9F6",
+    "limitsNavigationsToAppBoundDomains": false,
+    "scrollEnabled": true
+  }
+}

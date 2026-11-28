@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Download, PlusSquare, Share, X } from "lucide-react";
 import { DoveMark } from "@/components/logo";
 import { cn } from "@/lib/utils";
+import { currentShell } from "@/lib/native-shell";
 
 // Chrome/Edge/Samsung fire this before showing their own install UI.
 type InstallEvent = Event & {
@@ -62,7 +63,8 @@ export function InstallPrompt() {
   const installEvent = useRef<InstallEvent | null>(null);
 
   useEffect(() => {
-    if (isInstalled() || recentlyDismissed() || !isPhoneOrTablet()) return;
+    // The Play Store and App Store apps are already installed.
+    if (currentShell() !== "web" || isInstalled() || recentlyDismissed() || !isPhoneOrTablet()) return;
 
     const timers: number[] = [];
     const later = (fn: () => void) => timers.push(window.setTimeout(fn, SHOW_AFTER_MS));

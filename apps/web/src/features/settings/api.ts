@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/client";
 import type { FocusAreaId } from "@/lib/focus-areas";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export type Profile = {
   id: string;
@@ -81,7 +82,10 @@ export async function exportMyData(): Promise<Blob> {
     note: "Journal pages written in the older encrypted journal are exported as ciphertext and cannot be read.",
   };
   for (const table of EXPORT_TABLES) {
-    const { data, error } = await supabase.from(table).select("*");
+    // Every row, not just the first 1,000; ordered by the primary key so pages
+    // don't overlap.
+    const key = table === "journal_keys" ? "user_id" : "id";
+    const { data, error } = await fetchAll((from, to) => supabase.from(table).select("*").order(key).range(from, to));
     // A table whose migration hasn't run yet simply has nothing to export.
     if (error && (error.code === "42P01" || error.code === "PGRST205")) continue;
     if (error) throw new Error(`${table}: ${error.message}`);

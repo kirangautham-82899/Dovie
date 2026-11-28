@@ -101,7 +101,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
         <div className="animate-float absolute top-8 -right-32 size-[24rem] rounded-full bg-wash-2 opacity-40 blur-3xl dark:opacity-20" />
       </div>
 
-      <header className="sticky top-2 z-30 px-3">
+      <header className="sticky top-[calc(env(safe-area-inset-top)+0.5rem)] z-30 px-3">
         <div className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between rounded-full border bg-card/75 pr-2 pl-5 shadow-soft backdrop-blur-md">
           <Link href="/" aria-label="Dovie home">
             <Logo />

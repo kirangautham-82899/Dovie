@@ -10,18 +10,31 @@ import { Modal } from "@/components/modal";
 import { ErrorNote, SectionTitle } from "@/components/page-header";
 import { Slip } from "@/components/notebook";
 import { clearAppCache } from "@/lib/app-cache";
+import { currentShell } from "@/lib/native-shell";
 import { clearMyData, deleteMyAccount, exportMyData } from "./api";
 
 export function DataSection() {
   const exporter = useMutation({
     mutationFn: exportMyData,
-    onSuccess: (blob) => {
+    onSuccess: async (blob) => {
+      // Today's date where the person is, not in UTC.
+      const name = `dovie-export-${new Date().toLocaleDateString("en-CA")}.json`;
+      // The iOS app's WebView can't save a download; the share sheet can
+      // ("Save to Files", AirDrop, mail).
+      if (currentShell() === "ios-app") {
+        const file = new File([blob], name, { type: "application/json" });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Dovie export" }).catch(() => {});
+          return;
+        }
+      }
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `dovie-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = name;
       a.click();
-      URL.revokeObjectURL(url);
+      // Revoking straight away can cancel the download in Safari.
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
     },
   });
 

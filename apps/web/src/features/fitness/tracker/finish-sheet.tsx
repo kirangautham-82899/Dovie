@@ -71,7 +71,7 @@ export function FinishSheet({ w, onSaved }: { w: FinishedWorkout; onSaved: (mess
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/35 backdrop-blur-[2px] sm:items-center" role="dialog" aria-modal="true" aria-label="Workout summary">
       <div
         style={{ "--act": def.hue } as React.CSSProperties}
-        className="animate-rise max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border bg-card shadow-2xl sm:rounded-3xl"
+        className="animate-rise max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-3xl sm:pb-0"
       >
         <div className="fit-start flex items-center gap-3 px-5 py-5 text-white">
           <span className="flex size-12 items-center justify-center rounded-full bg-white/20">

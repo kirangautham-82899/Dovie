@@ -17,6 +17,8 @@ A gentle daily planner, habit tracker, budget app and private journal, in one ca
   <a href="#-seo--search-engines">SEO</a>
   &nbsp;·&nbsp;
   <a href="docs/deploy.md">Deploy guide</a>
+  &nbsp;·&nbsp;
+  <a href="docs/app-stores.md">Play Store &amp; App Store</a>
 </p>
 
 <p>
@@ -216,6 +218,8 @@ CI runs lint, the offline tests, a production build and a type check on pull req
 Dovie runs on **Vercel**, with the root directory set to **`apps/web`**, and on **Supabase**. Every push to `main` deploys to production.
 
 The full checklist (migrations, auth redirect URLs, Google sign-in and environment variables) is in **[`docs/deploy.md`](docs/deploy.md)**.
+
+To publish on Google Play and the App Store, see **[`docs/app-stores.md`](docs/app-stores.md)**.
 
 ---
 

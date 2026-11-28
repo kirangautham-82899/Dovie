@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Compass, Feather, Heart, Target } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { DoveLetter } from "@/components/dove-letter";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { clearAppCache } from "@/lib/app-cache";
+import { useShell } from "@/lib/native-shell";
 
 type Accent = "rose" | "mint" | "lilac" | "sky" | "butter" | "peach";
 
@@ -198,6 +200,8 @@ function GoogleIcon() {
 
 /** Google sign-in through Supabase. Works for both new and returning people. */
 export function GoogleButton() {
+  const shell = useShell();
+  const pathname = usePathname();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -213,6 +217,19 @@ export function GoogleButton() {
       setError(error.message);
       setLoading(false);
     }
+  }
+
+  // Google blocks its sign-in page inside app WebViews, so the iOS app offers
+  // email sign-in only. A Google account can set a password with "Forgot
+  // password?" (same email, same account) and sign in with that.
+  if (shell === "ios-app") {
+    if (pathname !== "/login") return null;
+    return (
+      <p className="mb-4 rounded-2xl bg-muted px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        Joined with Google on the web? Tap <strong className="font-semibold">Forgot password?</strong> to set a password for
+        the same account, then sign in here with your email.
+      </p>
+    );
   }
 
   return (

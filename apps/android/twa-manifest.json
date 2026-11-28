@@ -1,0 +1,71 @@
+{
+  "packageId": "app.dovie.planner",
+  "host": "dovie-omega.vercel.app",
+  "name": "Dovie: daily planner, habits & money",
+  "launcherName": "Dovie",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#FCF9F6",
+  "themeColorDark": "#1C1116",
+  "navigationColor": "#FCF9F6",
+  "navigationColorDark": "#1C1116",
+  "navigationDividerColor": "#FCF9F6",
+  "navigationDividerColorDark": "#1C1116",
+  "backgroundColor": "#FCF9F6",
+  "enableNotifications": true,
+  "startUrl": "/today",
+  "iconUrl": "https://dovie-omega.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://dovie-omega.vercel.app/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "dovie"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Today",
+      "shortName": "Today",
+      "url": "/today",
+      "chosenIconUrl": "https://dovie-omega.vercel.app/icons/icon-192.png"
+    },
+    {
+      "name": "Start a workout",
+      "shortName": "Workout",
+      "url": "/fitness",
+      "chosenIconUrl": "https://dovie-omega.vercel.app/icons/icon-192.png"
+    },
+    {
+      "name": "Planner",
+      "shortName": "Planner",
+      "url": "/planner",
+      "chosenIconUrl": "https://dovie-omega.vercel.app/icons/icon-192.png"
+    },
+    {
+      "name": "Money",
+      "shortName": "Money",
+      "url": "/money",
+      "chosenIconUrl": "https://dovie-omega.vercel.app/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://dovie-omega.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://dovie-omega.vercel.app/",
+  "minSdkVersion": 21,
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}
