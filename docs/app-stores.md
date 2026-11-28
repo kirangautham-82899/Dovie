@@ -40,8 +40,8 @@ If you move to a custom domain, replace `dovie-omega.vercel.app` in `twa-manifes
 
 - [ ] `NEXT_PUBLIC_SUPPORT_EMAIL` is set in Vercel. Both stores need a support contact, and the legal pages and
       `/delete-account` show it.
-- [ ] The privacy notice, terms and data-request pages still say **"draft, to be reviewed by a qualified lawyer"**.
-      Reviewers read the privacy policy; have it reviewed and remove the draft wording before you submit.
+- [ ] The privacy notice, terms and data-request pages are written in plain language and were not drafted by a
+      lawyer. Having them reviewed before launch is still wise; reviewers read the privacy policy.
 - [ ] A **review account** with a little sample data (a few tasks, expenses, a habit). Both stores ask for one.
 - [ ] Two-step verification is **off** on the review account, or the reviewer cannot get in.
 

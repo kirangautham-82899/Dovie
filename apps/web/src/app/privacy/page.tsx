@@ -7,14 +7,14 @@ export const metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "26 November 2026";
+const UPDATED = "28 November 2026";
 
 export default function PrivacyPage() {
   return (
     <LegalPage
-      eyebrow={`Dovie beta · draft privacy notice · updated ${UPDATED}`}
+      eyebrow={`Dovie · privacy notice · updated ${UPDATED}`}
       title="Privacy, with care."
-      intro="This is a plain-language notice for the Dovie beta. It is a draft and must be reviewed by a qualified lawyer before a public launch."
+      intro="How Dovie collects, uses and protects your information, in plain language."
       sections={[
         {
           heading: "What Dovie stores",
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
             <p>
               Dovie aims to follow India&apos;s Digital Personal Data Protection Act, 2023: you can access, correct and
               erase your data, and withdraw consent by deleting your account. For questions, requests or grievances,
-              contact <Contact fallback="the grievance contact, which will be published before public launch" />. See{" "}
+              contact <Contact fallback="the support email in Dovie's app store listing" />. See{" "}
               <Link href="/data-requests" className="font-semibold text-foreground underline">
                 how data requests and data breaches are handled
               </Link>

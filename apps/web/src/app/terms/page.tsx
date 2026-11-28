@@ -7,14 +7,14 @@ export const metadata = {
   alternates: { canonical: "/terms" },
 };
 
-const UPDATED = "26 November 2026";
+const UPDATED = "28 November 2026";
 
 export default function TermsPage() {
   return (
     <LegalPage
-      eyebrow={`Dovie beta · draft terms · updated ${UPDATED}`}
+      eyebrow={`Dovie · terms of use · updated ${UPDATED}`}
       title="The gentle ground rules."
-      intro="These beta terms are a working draft, not a final legal document. They need review by a qualified lawyer before a public launch."
+      intro="The terms for using Dovie, in plain language. By creating an account you agree to them."
       sections={[
         {
           heading: "Using Dovie",

@@ -7,16 +7,16 @@ export const metadata = {
   alternates: { canonical: "/data-requests" },
 };
 
-const UPDATED = "26 November 2026";
+const UPDATED = "28 November 2026";
 
-const contact = <Contact fallback="the grievance contact, which will be published before public launch" />;
+const contact = <Contact fallback="the support email in Dovie's app store listing" />;
 
 export default function DataRequestsPage() {
   return (
     <LegalPage
-      eyebrow={`Dovie beta · draft process · updated ${UPDATED}`}
+      eyebrow={`Dovie · data requests · updated ${UPDATED}`}
       title="Requests and breaches."
-      intro="This is a working draft for the Dovie beta. It must be reviewed by a qualified lawyer, with its time limits, before a public launch."
+      intro="How to ask about your data or raise a concern, how long an answer takes, and what happens after a data breach."
       sections={[
         {
           heading: "What you can do yourself",
