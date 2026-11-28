@@ -73,7 +73,7 @@ export function StepCounterCard({ targets, today, pending, data }: { targets: Fi
         </p>
         <p>
           Browsers switch off GPS and motion sensors while a web app is closed or the screen is off, so distance and steps are
-          measured while Dovie is open. Install Dovie to your home screen and the screen stays awake during workouts.
+          measured while Dovie is open. During a workout Dovie keeps the screen awake where the device allows it.
         </p>
         </div>
       </details>

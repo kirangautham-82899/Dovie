@@ -14,3 +14,29 @@ export function clearSavedPages() {
     // No worker, nothing saved.
   }
 }
+
+/** True where this device can show Dovie's notifications at all. */
+export function canNotify() {
+  return typeof window !== "undefined" && "Notification" in window && "serviceWorker" in navigator;
+}
+
+/**
+ * Shows a notification through the service worker. Android Chrome (and so the
+ * Google Play app) refuses `new Notification()` with "Illegal constructor";
+ * the worker's showNotification works everywhere notifications do.
+ * Never throws: a reminder that can't show is skipped.
+ */
+export async function showNotification(title: string, options: NotificationOptions & { data?: unknown }) {
+  if (!canNotify() || Notification.permission !== "granted") return;
+  try {
+    const reg = (await navigator.serviceWorker.getRegistration("/sw.js")) ?? (await navigator.serviceWorker.register(SW_URL));
+    await navigator.serviceWorker.ready;
+    await reg.showNotification(title, options);
+  } catch {
+    try {
+      new Notification(title, options);
+    } catch {
+      // No way to show it here.
+    }
+  }
+}

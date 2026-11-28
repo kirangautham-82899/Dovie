@@ -6,6 +6,7 @@ import { warmAllScreens } from "@/components/prefetch";
 import { applyTheme, useProfile } from "@/features/settings/use-profile";
 import { fetchBillsDue } from "@/features/money/api";
 import { todayInTimezone, relativeDay } from "@/lib/dates";
+import { canNotify, showNotification } from "@/lib/service-worker";
 
 /**
  * Applies the saved theme and, if reminders are on and the browser allows
@@ -27,7 +28,7 @@ export function Preferences() {
   }, [qc, today, profile?.onboarded_at]);
 
   const remind =
-    !!profile?.reminders_enabled && typeof Notification !== "undefined" && Notification.permission === "granted";
+    !!profile?.reminders_enabled && canNotify() && Notification.permission === "granted";
   const bills = useQuery({
     queryKey: ["bills-due", today],
     queryFn: () => fetchBillsDue(today as string),
@@ -46,13 +47,15 @@ export function Preferences() {
       return;
     }
     const first = soon[0];
-    new Notification("A gentle bill reminder", {
+    void showNotification("A gentle bill reminder", {
       body:
         soon.length === 1
           ? `${first.title} is due ${relativeDay(first.due_date, today)}.`
           : `${soon.length} bills are due soon, starting with ${first.title}.`,
-      icon: "/icon.svg",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
       tag: key,
+      data: { url: "/money" },
     });
   }, [remind, today, bills.data]);
 

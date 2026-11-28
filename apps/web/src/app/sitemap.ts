@@ -19,5 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/privacy", 0.3, "yearly"),
     page("/terms", 0.3, "yearly"),
     page("/data-requests", 0.2, "yearly"),
+    page("/delete-account", 0.2, "yearly"),
   ];
 }

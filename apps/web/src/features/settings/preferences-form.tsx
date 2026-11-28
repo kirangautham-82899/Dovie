@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Check, Moon, Palette, Sun, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,9 +9,12 @@ import { SectionTitle } from "@/components/page-header";
 import { Slip } from "@/components/notebook";
 import { FOCUS_AREAS, type FocusAreaId } from "@/lib/focus-areas";
 import { cn } from "@/lib/utils";
+import { canNotify } from "@/lib/service-worker";
 import { type Profile } from "./api";
-import { EmailRemindersSwitch } from "./email-reminders";
+import { EMAIL_REMINDERS_AVAILABLE, EmailRemindersSwitch } from "./email-reminders";
 import { applyTheme } from "./use-profile";
+
+const noop = () => () => {};
 
 const TIMEZONES: string[] = (() => {
   try {
@@ -75,9 +78,12 @@ export function PreferencesForm({
     return () => clearTimeout(t);
   }, [saved]);
 
+  // The iOS app and iPhone Safari (outside a home-screen install) have no notifications.
+  const notifies = useSyncExternalStore(noop, canNotify, () => true);
+
   async function toggleReminders(on: boolean) {
     set("reminders", on);
-    if (on && typeof Notification !== "undefined" && Notification.permission === "default") {
+    if (on && canNotify() && Notification.permission === "default") {
       await Notification.requestPermission();
     }
   }
@@ -202,9 +208,16 @@ export function PreferencesForm({
           ))}
         </div>
 
+        {!notifies && (
+          <p className="mt-5 border-t pt-4 text-xs text-muted-foreground">
+            This device can&apos;t show notifications, so on-screen bill reminders are off here.
+            {EMAIL_REMINDERS_AVAILABLE && " Email reminders (below) still work."}
+          </p>
+        )}
         <button
           type="button"
           role="switch"
+          hidden={!notifies}
           aria-checked={v.reminders}
           onClick={() => void toggleReminders(!v.reminders)}
           className="mt-5 flex w-full items-center justify-between gap-4 border-t pt-4 text-left"

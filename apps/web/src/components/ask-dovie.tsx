@@ -5,6 +5,7 @@ import { Lightbulb, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorNote } from "@/components/page-header";
 import type { Insight } from "@/lib/ai-insight";
+import { useAiConsent } from "@/lib/ai-consent";
 
 async function ask(endpoint: string, payload: unknown): Promise<Insight> {
   const res = await fetch(endpoint, {
@@ -34,14 +35,16 @@ export function AskDovie({
   disclosure: string;
 }) {
   const insight = useMutation({ mutationFn: () => ask(endpoint, payload()) });
+  const consent = useAiConsent();
 
   if (insight.isIdle) {
     return (
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => insight.mutate()}>
+        <Button onClick={() => consent.guard(() => insight.mutate())}>
           <Sparkles /> {label}
         </Button>
         <p className="max-w-md text-xs text-muted-foreground">{disclosure}</p>
+        {consent.dialog}
       </div>
     );
   }

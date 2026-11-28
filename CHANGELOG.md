@@ -24,6 +24,16 @@ Full-repo check, and the store apps.
   The install banner is hidden in both apps.
 - Steps: [`docs/app-stores.md`](docs/app-stores.md).
 
+### Store review pass
+- Bill reminders no longer crash on Android: Chrome (and the Play app) refuses `new Notification()`, so they go
+  through the service worker. Settings explains when a device has no notifications instead of a dead switch.
+- Ask Dovie and the savings coach ask once before sending summaries to an AI service (App Store 5.1.2(i)); Settings
+  can withdraw it.
+- Public `/delete-account` page for Google Play's "Delete account URL".
+- iOS privacy manifest (`PrivacyInfo.xcprivacy`) added to the Xcode project. TWA config validated and generated
+  with Bubblewrap 1.28 (target API 36).
+- "Install Dovie" hints hidden inside the store apps; store submission checklist in `docs/app-stores.md`.
+
 ## 2026-11-26
 
 Work from the release-readiness report of 23 November.

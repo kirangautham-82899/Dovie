@@ -7,7 +7,8 @@ import { fetchEmailReminders, setEmailReminders } from "./api";
 
 // Set NEXT_PUBLIC_EMAIL_REMINDERS=1 only once the sender is running
 // (docs/bill-reminders.md), so nobody is offered emails that never arrive.
-const AVAILABLE = process.env.NEXT_PUBLIC_EMAIL_REMINDERS === "1";
+export const EMAIL_REMINDERS_AVAILABLE = process.env.NEXT_PUBLIC_EMAIL_REMINDERS === "1";
+const AVAILABLE = EMAIL_REMINDERS_AVAILABLE;
 
 export function EmailRemindersSwitch({ profileId }: { profileId: string }) {
   return AVAILABLE ? <Switch profileId={profileId} /> : null;

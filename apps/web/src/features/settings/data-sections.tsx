@@ -10,10 +10,13 @@ import { Modal } from "@/components/modal";
 import { ErrorNote, SectionTitle } from "@/components/page-header";
 import { Slip } from "@/components/notebook";
 import { clearAppCache } from "@/lib/app-cache";
-import { currentShell } from "@/lib/native-shell";
+import { currentShell, useShell } from "@/lib/native-shell";
+import { revokeAiConsent, useAiAllowed } from "@/lib/ai-consent";
 import { clearMyData, deleteMyAccount, exportMyData } from "./api";
 
 export function DataSection() {
+  const shell = useShell();
+  const aiAllowed = useAiAllowed();
   const exporter = useMutation({
     mutationFn: exportMyData,
     onSuccess: async (blob) => {
@@ -66,10 +69,20 @@ export function DataSection() {
         </Link>
       </div>
       {exporter.isError && <div className="mt-3"><ErrorNote message={exporter.error.message} /></div>}
-      <p className="mt-4 flex items-start gap-2 rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
-        <Smartphone className="mt-0.5 size-3.5 shrink-0" />
-        Keep Dovie close: use your browser&apos;s menu to install it or add it to your home screen. It opens like an app.
-      </p>
+      {aiAllowed && (
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-4 text-xs text-muted-foreground">
+          Ask Dovie may send number summaries to an AI service from this device.
+          <button type="button" onClick={revokeAiConsent} className="font-semibold text-primary underline-offset-4 hover:underline">
+            Stop allowing
+          </button>
+        </p>
+      )}
+      {shell === "web" && (
+        <p className="mt-4 flex items-start gap-2 rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
+          <Smartphone className="mt-0.5 size-3.5 shrink-0" />
+          Keep Dovie close: use your browser&apos;s menu to install it or add it to your home screen. It opens like an app.
+        </p>
+      )}
     </Slip>
   );
 }

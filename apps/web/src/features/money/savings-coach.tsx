@@ -17,6 +17,7 @@ import type { SavingsSummary } from "@/app/api/insights/savings/route";
 import type { MoneyState } from "./api";
 import { forecastMoney, type MoneyForecast } from "./forecast";
 import { analyseSavings, monthlyCost, type SavingsAnalysis, type SavingsTip } from "./savings";
+import { useAiConsent } from "@/lib/ai-consent";
 
 type Focus = SavingsSummary["focus"];
 
@@ -102,6 +103,7 @@ export function SavingsCoach({ today, data, incomePaise }: { today: string; data
   );
   const a = useMemo(() => analyseSavings(data, f, incomePaise), [data, f, incomePaise]);
   const coach = useMutation({ mutationFn: (payload: SavingsSummary) => askCoach(payload) });
+  const consent = useAiConsent();
   const plan = coach.data;
   const hasData = f.spentSoFar > 0 || data.history.length > 0;
 
@@ -199,7 +201,7 @@ export function SavingsCoach({ today, data, incomePaise }: { today: string; data
                   size="lg"
                   className="w-full"
                   disabled={coach.isPending}
-                  onClick={() => coach.mutate(toSummary(data, f, a, incomePaise, prefs.focus, today))}
+                  onClick={() => consent.guard(() => coach.mutate(toSummary(data, f, a, incomePaise, prefs.focus, today)))}
                 >
                   {coach.isPending ? <Loader2 className="animate-spin" /> : plan ? <RotateCcw /> : <Sparkles />}
                   {coach.isPending ? "Dovie is looking for savings…" : plan ? "Build a fresh plan" : "Build my savings plan"}
@@ -208,6 +210,7 @@ export function SavingsCoach({ today, data, incomePaise }: { today: string; data
                   Sends category totals, bill names and amounts, goal titles and your income figure to an AI service (Google Gemini or Anthropic Claude). Expense notes and
                   journal entries are never sent.
                 </p>
+                {consent.dialog}
                 {coach.isError && <ErrorNote message={coach.error.message} onRetry={() => coach.mutate(toSummary(data, f, a, incomePaise, prefs.focus, today))} />}
               </div>
             </div>

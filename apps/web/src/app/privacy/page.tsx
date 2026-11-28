@@ -126,7 +126,11 @@ export default function PrivacyPage() {
             <p>
               From Settings you can download everything Dovie holds about you as a JSON file, clear all your records,
               turn on two-step verification, sign out on every device, or delete your account entirely. Deleting your
-              account removes your records and your sign-in straight away.
+              account removes your records and your sign-in straight away (
+              <Link href="/delete-account" className="font-semibold text-foreground underline">
+                how to delete your account
+              </Link>
+              ).
             </p>
           ),
         },
