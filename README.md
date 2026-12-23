@@ -234,8 +234,9 @@ Dovie is registered with **Google Search Console** and **Bing Webmaster Tools**.
 | Title, description, keywords, Open Graph, Twitter card | `src/app/layout.tsx`, `src/lib/site.ts` | Keyword-targeted copy (daily planner, habit tracker, expense tracker, budget planner, private journal…) |
 | Share image | `src/app/opengraph-image.tsx` | Generated at build time with `next/og` |
 | Structured data | `src/app/page.tsx` | JSON-LD for the app (`SoftwareApplication`) and the FAQ |
-| `robots.txt` | `src/app/robots.ts` | Allows public pages; blocks the signed-in screens, `/api/` and `/auth/` |
-| `sitemap.xml` | `src/app/sitemap.ts` | Home, sign-up, sign-in, privacy, terms; regenerated on every deploy |
+| `robots.txt` | `src/app/robots.ts` | Allows public pages; blocks the signed-in screens, `/api/` and `/auth/`. Guides that share a prefix with a private screen (`/money-manager`, `/fitness-tracker`) are allowed by name |
+| `sitemap.xml` | `src/app/sitemap.ts` | Every public page, with the date its content last changed. **Update the date when you edit a page** |
+| IndexNow | `scripts/indexnow.mjs`, `.github/workflows/indexnow.yml` | After each production deploy, submits pages changed in the last 7 days to Bing and other engines. The key is the `.txt` file in `public/`; keep it |
 | Canonical URL | `src/lib/site.ts` | `NEXT_PUBLIC_SITE_URL` if set, otherwise Vercel's production URL |
 | Favicons and app icons | `scripts/generate-favicons.mjs` (`npm run icons`), `src/lib/brand-icon.tsx` | |
 
@@ -256,6 +257,7 @@ Meta-tag verification also works: set `GOOGLE_SITE_VERIFICATION` and/or `BING_SI
 2. Set `NEXT_PUBLIC_SITE_URL` to the full URL (for example, `https://dovie.app`) and redeploy. Canonical URLs, the sitemap and share cards follow it.
 3. In Search Console, add the domain as a new property and submit `sitemap.xml`. Then use **Settings → Change of address** to move from the old URL.
 4. Add the domain in Bing Webmaster Tools too, or import it from Search Console.
+5. In GitHub, set the repository variable `SITE_URL` to the new address, so IndexNow submits the right URLs.
 
 ---
 

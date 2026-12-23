@@ -1,0 +1,32 @@
+name: IndexNow
+
+# After Vercel finishes a production deploy, tell Bing and the other IndexNow
+# search engines which pages changed. "Run workflow" can submit every page.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every page in the sitemap
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node apps/web/scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
+        env:
+          # Set the repository variable SITE_URL after moving to a custom domain.
+          SITE_URL: ${{ vars.SITE_URL }}

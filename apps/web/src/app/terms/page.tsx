@@ -2,8 +2,8 @@ import { LegalPage } from "@/components/legal-page";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata = {
-  title: "Terms",
-  description: "The plain-language terms for using Dovie, the daily planner and habit tracker app.",
+  title: "Terms of use for the planner and habit tracker app",
+  description: "The terms for using Dovie, the daily planner, habit tracker and budget app, in plain language: who it is for, how to use it fairly and why it is not advice.",
   alternates: { canonical: "/terms" },
 };
 

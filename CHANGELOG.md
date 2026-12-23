@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-23
+
+Fixes from the Bing Webmaster Tools SEO report.
+
+- Longer, descriptive titles and descriptions for sign-in, sign-up, privacy, terms, data requests and delete account.
+- robots.txt no longer blocks `/money-manager` and `/fitness-tracker` (rules match by prefix, so `/money` and
+  `/fitness` covered them).
+- The sitemap gives the date each page really changed. It used to say "now" for every page on every request.
+- IndexNow: changed pages are submitted after each production deploy (`npm run indexnow`).
+- The legal pages link to each other in a footer.
+
 ## 2026-11-28
 
 Full-repo check, and the store apps.

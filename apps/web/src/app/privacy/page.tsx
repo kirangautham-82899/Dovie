@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Contact, LegalPage } from "@/components/legal-page";
 
 export const metadata = {
-  title: "Privacy",
-  description: "How Dovie handles your data: no bank connections, a private journal, export and deletion at any time.",
+  title: "Privacy notice: how your data is used and protected",
+  description: "How Dovie collects, uses and protects your data, in plain language: no bank connections, no ads, a private journal, and export or deletion whenever you choose.",
   alternates: { canonical: "/privacy" },
 };
 

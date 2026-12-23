@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Contact, LegalPage } from "@/components/legal-page";
 
 export const metadata = {
-  title: "Data requests and breaches",
-  description: "How to ask for your data or raise a concern with Dovie, how long an answer takes, and what happens after a data breach.",
+  title: "Data requests, concerns and breach notices",
+  description: "How to ask for a copy, correction or deletion of your Dovie data or raise a concern, how long an answer takes, and what happens if there is ever a data breach.",
   alternates: { canonical: "/data-requests" },
 };
 
