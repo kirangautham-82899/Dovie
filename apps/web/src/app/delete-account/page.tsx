@@ -4,8 +4,8 @@ import { Contact, LegalPage } from "@/components/legal-page";
 // A public page on how to delete a Dovie account. Google Play asks for this
 // link (Data safety > "Delete account URL"), reachable without the app.
 export const metadata = {
-  title: "Delete your Dovie account",
-  description: "How to delete your Dovie account and data, what is removed and what is kept.",
+  title: "How to delete your account and your data",
+  description: "How to delete your Dovie account and data, from Settings in the app or by asking us. See what is removed at once, how long a request takes and what is kept.",
   alternates: { canonical: "/delete-account" },
 };
 

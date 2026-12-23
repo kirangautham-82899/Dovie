@@ -13,6 +13,15 @@ export function Contact({ fallback }: { fallback: string }) {
   );
 }
 
+// Links the legal pages to each other, so people and crawlers can reach them all.
+const FOOTER_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/data-requests", label: "Data requests" },
+  { href: "/delete-account", label: "Delete account" },
+];
+
 export function LegalPage({
   eyebrow,
   title,
@@ -47,6 +56,19 @@ export function LegalPage({
           ))}
         </div>
       </main>
+      <footer className="mx-auto w-full max-w-3xl px-5 pb-8 text-xs text-muted-foreground">
+        <nav aria-label="Dovie information">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {FOOTER_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className="hover:text-foreground">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </footer>
     </div>
   );
 }

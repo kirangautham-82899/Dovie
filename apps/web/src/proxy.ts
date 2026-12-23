@@ -89,9 +89,9 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Static assets and the public SEO files (robots, sitemap, share image,
   // manifest, app-store link files in /.well-known, search engine
-  // verification files) skip the proxy: they need no
+  // verification files, the IndexNow key) skip the proxy: they need no
   // session, and crawlers must reach them.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|opengraph-image|apple-icon|icons/|manifest.webmanifest|\\.well-known/|google[0-9a-f]+\\.html|BingSiteAuth\\.xml|sw\\.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|opengraph-image|apple-icon|icons/|manifest.webmanifest|\\.well-known/|google[0-9a-f]+\\.html|BingSiteAuth\\.xml|[0-9a-f]+\\.txt|sw\\.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
